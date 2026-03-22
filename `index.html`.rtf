@@ -1,0 +1,983 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx566\tx1133\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <!DOCTYPE html>\
+<html lang="fr">\
+<head>\
+  <meta charset="UTF-8">\
+  <title>Indicateur fictif de risque de guerre nucl\'e9aire</title>\
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">\
+  <style>\
+    :root \{\
+      --bg-color: #0b0c10;\
+      --card-color: #151821;\
+      --accent-color: #ff6b3d;\
+      --accent-soft: rgba(255, 107, 61, 0.25);\
+      --text-color: #f5f5f5;\
+      --muted-color: #9aa0b5;\
+      --danger-color: #ff3d5a;\
+      --warning-color: #f9a826;\
+      --safe-color: #30d158;\
+      --border-color: #262a36;\
+      --shadow-soft: 0 18px 40px rgba(0, 0, 0, 0.45);\
+      --radius-lg: 18px;\
+      --radius-md: 12px;\
+      --radius-pill: 999px;\
+      --transition-fast: 0.15s ease-out;\
+      --transition-med: 0.25s ease-out;\
+    \}\
+\
+    * \{\
+      box-sizing: border-box;\
+      margin: 0;\
+      padding: 0;\
+    \}\
+\
+    body \{\
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",\
+        Roboto, sans-serif;\
+      background: radial-gradient(circle at top, #181b28 0, #05050a 55%);\
+      color: var(--text-color);\
+      min-height: 100vh;\
+      display: flex;\
+      justify-content: center;\
+      padding: 32px 16px;\
+    \}\
+\
+    .app \{\
+      width: 100%;\
+      max-width: 1080px;\
+      display: grid;\
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1.4fr);\
+      gap: 24px;\
+      align-items: flex-start;\
+    \}\
+\
+    @media (max-width: 900px) \{\
+      body \{\
+        padding: 16px 10px 24px;\
+      \}\
+      .app \{\
+        grid-template-columns: minmax(0, 1fr);\
+      \}\
+    \}\
+\
+    h1 \{\
+      font-size: clamp(1.7rem, 2.2vw, 2.1rem);\
+      letter-spacing: 0.04em;\
+      text-transform: uppercase;\
+      font-weight: 700;\
+      display: flex;\
+      align-items: center;\
+      gap: 12px;\
+      margin-bottom: 10px;\
+    \}\
+\
+    h1 span.badge \{\
+      font-size: 0.7rem;\
+      padding: 4px 10px;\
+      border-radius: var(--radius-pill);\
+      border: 1px solid var(--accent-soft);\
+      color: var(--accent-color);\
+      background: rgba(255, 107, 61, 0.06);\
+      text-transform: uppercase;\
+      letter-spacing: 0.08em;\
+    \}\
+\
+    .subtitle \{\
+      font-size: 0.96rem;\
+      color: var(--muted-color);\
+      max-width: 620px;\
+      line-height: 1.55;\
+      margin-bottom: 18px;\
+    \}\
+\
+    .disclaimer \{\
+      border-radius: var(--radius-md);\
+      border: 1px solid var(--border-color);\
+      background: rgba(10, 11, 18, 0.85);\
+      padding: 12px 14px;\
+      display: flex;\
+      gap: 10px;\
+      font-size: 0.82rem;\
+      color: var(--muted-color);\
+      margin-bottom: 22px;\
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);\
+    \}\
+\
+    .disclaimer-icon \{\
+      font-size: 1.1rem;\
+      margin-top: 2px;\
+    \}\
+\
+    .card \{\
+      background: radial-gradient(circle at top left, #23283b 0, #111321 45%, #05060b 100%);\
+      border-radius: var(--radius-lg);\
+      border: 1px solid rgba(255, 255, 255, 0.04);\
+      box-shadow: var(--shadow-soft);\
+      padding: 18px 18px 16px;\
+      position: relative;\
+      overflow: hidden;\
+    \}\
+\
+    .card::before \{\
+      content: "";\
+      position: absolute;\
+      inset: -40%;\
+      background:\
+        radial-gradient(circle at top, rgba(255, 107, 61, 0.09), transparent 65%),\
+        radial-gradient(circle at bottom right, rgba(45, 210, 255, 0.06), transparent 55%);\
+      opacity: 0.8;\
+      pointer-events: none;\
+      z-index: -1;\
+    \}\
+\
+    .card-header \{\
+      display: flex;\
+      justify-content: space-between;\
+      align-items: center;\
+      margin-bottom: 18px;\
+    \}\
+\
+    .card-title \{\
+      font-size: 0.95rem;\
+      text-transform: uppercase;\
+      letter-spacing: 0.09em;\
+      color: #e0e4ff;\
+    \}\
+\
+    .card-caption \{\
+      font-size: 0.8rem;\
+      color: var(--muted-color);\
+    \}\
+\
+    .pill \{\
+      font-size: 0.78rem;\
+      padding: 5px 11px;\
+      border-radius: var(--radius-pill);\
+      border: 1px solid var(--border-color);\
+      color: var(--muted-color);\
+      display: inline-flex;\
+      align-items: center;\
+      gap: 6px;\
+      background: rgba(5, 6, 12, 0.7);\
+    \}\
+\
+    .pill-dot \{\
+      width: 6px;\
+      height: 6px;\
+      border-radius: 50%;\
+      background: var(--accent-color);\
+    \}\
+\
+    .controls \{\
+      display: flex;\
+      flex-direction: column;\
+      gap: 14px;\
+    \}\
+\
+    .slider-group \{\
+      padding: 10px 10px 11px;\
+      border-radius: 14px;\
+      border: 1px solid var(--border-color);\
+      background: rgba(2, 4, 10, 0.6);\
+      display: flex;\
+      flex-direction: column;\
+      gap: 8px;\
+      transition: border-color var(--transition-fast), background var(--transition-fast),\
+        transform var(--transition-fast);\
+    \}\
+\
+    .slider-group:hover \{\
+      border-color: rgba(255, 255, 255, 0.12);\
+      background: rgba(10, 14, 26, 0.85);\
+      transform: translateY(-1px);\
+    \}\
+\
+    .slider-header \{\
+      display: flex;\
+      justify-content: space-between;\
+      gap: 6px;\
+      align-items: center;\
+      font-size: 0.85rem;\
+    \}\
+\
+    .slider-label \{\
+      font-weight: 500;\
+    \}\
+\
+    .slider-help \{\
+      font-size: 0.78rem;\
+      color: var(--muted-color);\
+      margin-top: 1px;\
+    \}\
+\
+    .slider-value \{\
+      font-size: 0.8rem;\
+      color: var(--accent-color);\
+      min-width: 54px;\
+      text-align: right;\
+    \}\
+\
+    input[type="range"] \{\
+      -webkit-appearance: none;\
+      width: 100%;\
+      height: 4px;\
+      border-radius: 999px;\
+      background: linear-gradient(90deg, var(--accent-color), #fcca46);\
+      outline: none;\
+      margin-top: 4px;\
+    \}\
+\
+    input[type="range"]::-webkit-slider-thumb \{\
+      -webkit-appearance: none;\
+      appearance: none;\
+      width: 16px;\
+      height: 16px;\
+      border-radius: 50%;\
+      background: #ffffff;\
+      border: 2px solid var(--accent-color);\
+      box-shadow: 0 0 0 7px rgba(255, 107, 61, 0.25);\
+      cursor: pointer;\
+      transition: box-shadow var(--transition-fast), transform var(--transition-fast);\
+    \}\
+\
+    input[type="range"]::-moz-range-thumb \{\
+      width: 16px;\
+      height: 16px;\
+      border-radius: 50%;\
+      background: #ffffff;\
+      border: 2px solid var(--accent-color);\
+      box-shadow: 0 0 0 7px rgba(255, 107, 61, 0.25);\
+      cursor: pointer;\
+      transition: box-shadow var(--transition-fast), transform var(--transition-fast);\
+    \}\
+\
+    input[type="range"]:active::-webkit-slider-thumb,\
+    input[type="range"]:active::-moz-range-thumb \{\
+      transform: scale(1.08);\
+      box-shadow: 0 0 0 10px rgba(255, 107, 61, 0.35);\
+    \}\
+\
+    .actions \{\
+      display: flex;\
+      justify-content: flex-end;\
+      gap: 8px;\
+      margin-top: 10px;\
+    \}\
+\
+    .btn \{\
+      border-radius: var(--radius-pill);\
+      font-size: 0.83rem;\
+      padding: 7px 14px;\
+      border: 1px solid transparent;\
+      cursor: pointer;\
+      display: inline-flex;\
+      align-items: center;\
+      gap: 6px;\
+      background: none;\
+      color: var(--muted-color);\
+      transition: background var(--transition-fast), border-color var(--transition-fast),\
+        color var(--transition-fast), transform var(--transition-fast);\
+    \}\
+\
+    .btn-primary \{\
+      background: linear-gradient(135deg, var(--accent-color), #ff9b3d);\
+      color: #050506;\
+      font-weight: 600;\
+      border-color: rgba(255, 255, 255, 0.08);\
+      box-shadow: 0 12px 24px rgba(255, 107, 61, 0.35);\
+    \}\
+\
+    .btn-primary:hover \{\
+      transform: translateY(-1px);\
+      box-shadow: 0 15px 30px rgba(255, 107, 61, 0.4);\
+    \}\
+\
+    .btn-ghost \{\
+      border-color: var(--border-color);\
+      background: rgba(7, 9, 15, 0.8);\
+    \}\
+\
+    .btn-ghost:hover \{\
+      background: rgba(17, 20, 31, 0.95);\
+      border-color: rgba(145, 152, 180, 0.5);\
+    \}\
+\
+    .result-card \{\
+      padding: 18px 18px 16px;\
+      border-radius: var(--radius-lg);\
+      border: 1px solid rgba(255, 255, 255, 0.06);\
+      background: radial-gradient(circle at top right, #23283b 0, #070810 50%);\
+      box-shadow: var(--shadow-soft);\
+      position: relative;\
+      overflow: hidden;\
+    \}\
+\
+    .result-card::before \{\
+      content: "";\
+      position: absolute;\
+      width: 260px;\
+      height: 260px;\
+      border-radius: 50%;\
+      background: radial-gradient(circle, rgba(255, 107, 61, 0.2), transparent 70%);\
+      top: -60px;\
+      right: -110px;\
+      filter: blur(2px);\
+      opacity: 0.8;\
+      pointer-events: none;\
+    \}\
+\
+    .result-header \{\
+      display: flex;\
+      justify-content: space-between;\
+      align-items: center;\
+      margin-bottom: 16px;\
+      position: relative;\
+      z-index: 1;\
+    \}\
+\
+    .result-title-block \{\
+      display: flex;\
+      flex-direction: column;\
+      gap: 4px;\
+    \}\
+\
+    .result-title \{\
+      font-size: 0.92rem;\
+      text-transform: uppercase;\
+      letter-spacing: 0.08em;\
+      color: #e5e7ff;\
+    \}\
+\
+    .result-subtitle \{\
+      font-size: 0.8rem;\
+      color: var(--muted-color);\
+    \}\
+\
+    .risk-badge \{\
+      padding: 4px 11px;\
+      border-radius: var(--radius-pill);\
+      font-size: 0.78rem;\
+      border: 1px solid rgba(255, 255, 255, 0.07);\
+      background: rgba(4, 5, 9, 0.9);\
+      display: inline-flex;\
+      align-items: center;\
+      gap: 6px;\
+    \}\
+\
+    .risk-dot \{\
+      width: 8px;\
+      height: 8px;\
+      border-radius: 50%;\
+    \}\
+\
+    .result-layout \{\
+      display: grid;\
+      grid-template-columns: 1.3fr 1.7fr;\
+      gap: 12px;\
+      align-items: center;\
+      position: relative;\
+      z-index: 1;\
+    \}\
+\
+    @media (max-width: 900px) \{\
+      .result-layout \{\
+        grid-template-columns: minmax(0, 1fr);\
+        gap: 16px;\
+      \}\
+    \}\
+\
+    .gauge-wrapper \{\
+      display: flex;\
+      justify-content: center;\
+      align-items: center;\
+      padding: 6px 0;\
+    \}\
+\
+    .gauge \{\
+      position: relative;\
+      width: 180px;\
+      height: 180px;\
+      border-radius: 50%;\
+      background:\
+        radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.22), transparent 70%),\
+        conic-gradient(\
+          from -90deg,\
+          var(--safe-color) 0deg,\
+          #f9a826 110deg,\
+          var(--danger-color) 220deg,\
+          rgba(255, 255, 255, 0.06) 0deg\
+        );\
+      padding: 16px;\
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);\
+    \}\
+\
+    .gauge-inner \{\
+      position: relative;\
+      width: 100%;\
+      height: 100%;\
+      border-radius: 50%;\
+      background: radial-gradient(circle, #05060b 0, #05060b 60%, #111321 100%);\
+      display: flex;\
+      align-items: center;\
+      justify-content: center;\
+      overflow: hidden;\
+    \}\
+\
+    .gauge-mask \{\
+      position: absolute;\
+      inset: 14px;\
+      border-radius: 50%;\
+      border: 7px solid rgba(9, 12, 22, 0.95);\
+      box-shadow:\
+        0 0 0 1px rgba(255, 255, 255, 0.03),\
+        inset 0 12px 22px rgba(0, 0, 0, 0.8);\
+      overflow: hidden;\
+    \}\
+\
+    .gauge-progress \{\
+      position: absolute;\
+      inset: -50%;\
+      background:\
+        conic-gradient(\
+          from -90deg,\
+          var(--danger-color) 0turn,\
+          var(--danger-color) 0turn,\
+          transparent 0turn,\
+          transparent 1turn\
+        );\
+      transition: transform 0.55s var(--transition-med);\
+    \}\
+\
+    .gauge-center \{\
+      position: relative;\
+      z-index: 2;\
+      text-align: center;\
+    \}\
+\
+    .percentage \{\
+      font-size: 2.3rem;\
+      font-weight: 700;\
+      letter-spacing: 0.04em;\
+    \}\
+\
+    .percentage span \{\
+      font-size: 1.1rem;\
+      opacity: 0.9;\
+    \}\
+\
+    .risk-label \{\
+      margin-top: 4px;\
+      font-size: 0.86rem;\
+      text-transform: uppercase;\
+      letter-spacing: 0.12em;\
+      color: var(--muted-color);\
+    \}\
+\
+    .risk-description \{\
+      font-size: 0.92rem;\
+      line-height: 1.6;\
+      margin-bottom: 12px;\
+    \}\
+\
+    .risk-factors \{\
+      display: grid;\
+      grid-template-columns: repeat(2, minmax(0, 1fr));\
+      gap: 6px 10px;\
+      margin-bottom: 8px;\
+      font-size: 0.8rem;\
+      color: var(--muted-color);\
+    \}\
+\
+    @media (max-width: 480px) \{\
+      .risk-factors \{\
+        grid-template-columns: minmax(0, 1fr);\
+      \}\
+    \}\
+\
+    .risk-factor-item \{\
+      display: flex;\
+      justify-content: space-between;\
+      gap: 8px;\
+      border-radius: 999px;\
+      background: rgba(5, 7, 12, 0.9);\
+      padding: 5px 9px;\
+      border: 1px solid rgba(255, 255, 255, 0.03);\
+    \}\
+\
+    .risk-factor-label \{\
+      opacity: 0.78;\
+    \}\
+\
+    .risk-factor-value \{\
+      font-variant-numeric: tabular-nums;\
+      color: #e3e6ff;\
+      font-weight: 500;\
+    \}\
+\
+    .risk-comment \{\
+      font-size: 0.8rem;\
+      color: var(--muted-color);\
+      border-radius: 10px;\
+      border: 1px dashed rgba(255, 255, 255, 0.12);\
+      padding: 7px 9px;\
+      background: rgba(3, 5, 10, 0.85);\
+    \}\
+\
+    .risk-comment strong \{\
+      color: #ffffff;\
+    \}\
+\
+    footer \{\
+      margin-top: 16px;\
+      font-size: 0.78rem;\
+      color: var(--muted-color);\
+      line-height: 1.5;\
+      max-width: 920px;\
+    \}\
+\
+    footer p \{\
+      margin-bottom: 6px;\
+    \}\
+\
+    footer p:last-child \{\
+      margin-bottom: 0;\
+    \}\
+  </style>\
+</head>\
+<body>\
+  <main class="app">\
+    <section>\
+      <header>\
+        <h1>\
+          Indicateur fictif de risque de guerre nucl\'e9aire\
+          <span class="badge">Outil sp\'e9culatif</span>\
+        </h1>\
+        <p class="subtitle">\
+          Cet outil propose une estimation enti\'e8rement fictive du niveau de risque global,\
+          uniquement \'e0 des fins de r\'e9flexion et de sensibilisation. Il ne repose sur aucune\
+          donn\'e9e officielle ni analyse scientifique.\
+        </p>\
+        <div class="disclaimer">\
+          <div class="disclaimer-icon">\uc0\u9888 \u65039 </div>\
+          <div>\
+            Ce calculateur ne fournit ni pr\'e9visions r\'e9elles ni conseils de s\'e9curit\'e9.\
+            Il s\'92agit d\'92une simulation simplifi\'e9e destin\'e9e \'e0 illustrer comment diff\'e9rents\
+            facteurs pourraient influencer un indicateur th\'e9orique de risque.\
+          </div>\
+        </div>\
+      </header>\
+\
+      <section class="card" aria-label="Param\'e8tres du mod\'e8le">\
+        <div class="card-header">\
+          <div>\
+            <div class="card-title">Param\'e8tres d\'92entr\'e9e</div>\
+            <div class="card-caption">\
+              Ajustez les facteurs pour voir comment l\'92indicateur fictif \'e9volue.\
+            </div>\
+          </div>\
+          <span class="pill">\
+            <span class="pill-dot"></span>\
+            Mod\'e8le simple et non scientifique\
+          </span>\
+        </div>\
+\
+        <div class="controls">\
+          <div class="slider-group">\
+            <div class="slider-header">\
+              <div>\
+                <div class="slider-label">\
+                  Tension g\'e9opolitique globale\
+                </div>\
+                <div class="slider-help">\
+                  Intensit\'e9 des rivalit\'e9s et crises internationales (0 = calme, 100 = tension extr\'eame).\
+                </div>\
+              </div>\
+              <div class="slider-value" id="val-tension">60 / 100</div>\
+            </div>\
+            <input\
+              type="range"\
+              id="tension"\
+              min="0"\
+              max="100"\
+              value="60"\
+            />\
+          </div>\
+\
+          <div class="slider-group">\
+            <div class="slider-header">\
+              <div>\
+                <div class="slider-label">\
+                  Conflits arm\'e9s actifs\
+                </div>\
+                <div class="slider-help">\
+                  Nombre et intensit\'e9 des conflits majeurs pouvant impliquer des puissances nucl\'e9aires.\
+                </div>\
+              </div>\
+              <div class="slider-value" id="val-conflits">55 / 100</div>\
+            </div>\
+            <input\
+              type="range"\
+              id="conflits"\
+              min="0"\
+              max="100"\
+              value="55"\
+            />\
+          </div>\
+\
+          <div class="slider-group">\
+            <div class="slider-header">\
+              <div>\
+                <div class="slider-label">\
+                  Coop\'e9ration diplomatique\
+                </div>\
+                <div class="slider-help">\
+                  Qualit\'e9 des m\'e9canismes de dialogue, trait\'e9s et d\'e9sescalade (0 = quasi inexistante, 100 = tr\'e8s forte).\
+                </div>\
+              </div>\
+              <div class="slider-value" id="val-diplomatie">65 / 100</div>\
+            </div>\
+            <input\
+              type="range"\
+              id="diplomatie"\
+              min="0"\
+              max="100"\
+              value="65"\
+            />\
+          </div>\
+\
+          <div class="slider-group">\
+            <div class="slider-header">\
+              <div>\
+                <div class="slider-label">\
+                  Modernisation des arsenaux nucl\'e9aires\
+                </div>\
+                <div class="slider-help">\
+                  Degr\'e9 d\'92investissement et de renouvellement des capacit\'e9s nucl\'e9aires militaires.\
+                </div>\
+              </div>\
+              <div class="slider-value" id="val-modernisation">50 / 100</div>\
+            </div>\
+            <input\
+              type="range"\
+              id="modernisation"\
+              min="0"\
+              max="100"\
+              value="50"\
+            />\
+          </div>\
+\
+          <div class="slider-group">\
+            <div class="slider-header">\
+              <div>\
+                <div class="slider-label">\
+                  Niveau d\'92alerte des grandes puissances\
+                </div>\
+                <div class="slider-help">\
+                  Niveau d\'92alerte militaire et de posture strat\'e9gique des \'c9tats dot\'e9s de l\'92arme nucl\'e9aire.\
+                </div>\
+              </div>\
+              <div class="slider-value" id="val-alerte">45 / 100</div>\
+            </div>\
+            <input\
+              type="range"\
+              id="alerte"\
+              min="0"\
+              max="100"\
+              value="45"\
+            />\
+          </div>\
+        </div>\
+\
+        <div class="actions">\
+          <button class="btn btn-ghost" id="reset-btn" type="button">\
+            R\'e9initialiser les param\'e8tres\
+          </button>\
+          <button class="btn btn-primary" id="random-btn" type="button">\
+            G\'e9n\'e9rer un sc\'e9nario al\'e9atoire\
+          </button>\
+        </div>\
+      </section>\
+    </section>\
+\
+    <aside>\
+      <section class="result-card" aria-label="R\'e9sultat du calcul">\
+        <div class="result-header">\
+          <div class="result-title-block">\
+            <div class="result-title">\
+              R\'e9sultat du mod\'e8le fictif\
+            </div>\
+            <div class="result-subtitle">\
+              Pourcentage th\'e9orique calcul\'e9 \'e0 partir des param\'e8tres choisis.\
+            </div>\
+          </div>\
+          <div class="risk-badge" id="risk-badge">\
+            <span class="risk-dot" id="risk-dot"></span>\
+            <span id="risk-badge-text">Risque mod\'e9r\'e9</span>\
+          </div>\
+        </div>\
+\
+        <div class="result-layout">\
+          <div class="gauge-wrapper">\
+            <div class="gauge" aria-hidden="true">\
+              <div class="gauge-inner">\
+                <div class="gauge-mask">\
+                  <div class="gauge-progress" id="gauge-progress"></div>\
+                </div>\
+                <div class="gauge-center">\
+                  <div class="percentage" id="percentage">0<span>%</span></div>\
+                  <div class="risk-label" id="risk-label">Calcul en cours\'85</div>\
+                </div>\
+              </div>\
+            </div>\
+          </div>\
+\
+          <div>\
+            <p class="risk-description" id="risk-description">\
+              Ajustez les curseurs \'e0 gauche pour obtenir une premi\'e8re estimation fictive\
+              du risque global. Le commentaire ci-dessous s\'92actualisera en fonction du\
+              pourcentage calcul\'e9.\
+            </p>\
+\
+            <div class="risk-factors">\
+              <div class="risk-factor-item">\
+                <span class="risk-factor-label">Poids tension / conflits</span>\
+                <span class="risk-factor-value">60 %</span>\
+              </div>\
+              <div class="risk-factor-item">\
+                <span class="risk-factor-label">Poids diplomatie (r\'e9ducteur)</span>\
+                <span class="risk-factor-value">25 %</span>\
+              </div>\
+              <div class="risk-factor-item">\
+                <span class="risk-factor-label">Poids modernisation / alerte</span>\
+                <span class="risk-factor-value">15 %</span>\
+              </div>\
+              <div class="risk-factor-item">\
+                <span class="risk-factor-label">Formule</span>\
+                <span class="risk-factor-value">lin\'e9aire pond\'e9r\'e9e</span>\
+              </div>\
+            </div>\
+\
+            <div class="risk-comment" id="risk-comment">\
+              <strong>Note :</strong> plus les tensions, conflits, modernisation et alerte augmentent,\
+              plus l\'92indicateur monte. \'c0 l\'92inverse, une coop\'e9ration diplomatique \'e9lev\'e9e r\'e9duit\
+              la valeur finale. Ce mod\'e8le reste volontairement simplifi\'e9.\
+            </div>\
+          </div>\
+        </div>\
+      </section>\
+\
+      <footer>\
+        <p>\
+          Cet outil ne refl\'e8te aucune donn\'e9e officielle, il est purement sp\'e9culatif et \'e0 vis\'e9e\
+          p\'e9dagogique. Il ne doit en aucun cas \'eatre interpr\'e9t\'e9 comme une \'e9valuation r\'e9elle\
+          du risque de guerre nucl\'e9aire.\
+        </p>\
+        <p>\
+          Pour comprendre les enjeux, il est recommand\'e9 de consulter des sources sp\'e9cialis\'e9es\
+          (instituts de recherche, organisations internationales, travaux universitaires).\
+        </p>\
+      </footer>\
+    </aside>\
+  </main>\
+\
+  <script>\
+    const sliders = \{\
+      tension: document.getElementById("tension"),\
+      conflits: document.getElementById("conflits"),\
+      diplomatie: document.getElementById("diplomatie"),\
+      modernisation: document.getElementById("modernisation"),\
+      alerte: document.getElementById("alerte"),\
+    \};\
+\
+    const labels = \{\
+      tension: document.getElementById("val-tension"),\
+      conflits: document.getElementById("val-conflits"),\
+      diplomatie: document.getElementById("val-diplomatie"),\
+      modernisation: document.getElementById("val-modernisation"),\
+      alerte: document.getElementById("val-alerte"),\
+    \};\
+\
+    const percentageEl = document.getElementById("percentage");\
+    const riskLabelEl = document.getElementById("risk-label");\
+    const riskDescEl = document.getElementById("risk-description");\
+    const riskCommentEl = document.getElementById("risk-comment");\
+    const gaugeProgress = document.getElementById("gauge-progress");\
+    const riskBadge = document.getElementById("risk-badge");\
+    const riskDot = document.getElementById("risk-dot");\
+    const riskBadgeText = document.getElementById("risk-badge-text");\
+\
+    const resetBtn = document.getElementById("reset-btn");\
+    const randomBtn = document.getElementById("random-btn");\
+\
+    const defaultValues = \{\
+      tension: 60,\
+      conflits: 55,\
+      diplomatie: 65,\
+      modernisation: 50,\
+      alerte: 45,\
+    \};\
+\
+    function updateLabels() \{\
+      for (const key in sliders) \{\
+        if (Object.hasOwn(sliders, key)) \{\
+          labels[key].textContent = sliders[key].value + " / 100";\
+        \}\
+      \}\
+    \}\
+\
+    function calculateRisk() \{\
+      const tension = Number(sliders.tension.value);\
+      const conflits = Number(sliders.conflits.value);\
+      const diplomatie = Number(sliders.diplomatie.value);\
+      const modernisation = Number(sliders.modernisation.value);\
+      const alerte = Number(sliders.alerte.value);\
+\
+      const t_norm = tension / 100;\
+      const c_norm = conflits / 100;\
+      const d_norm = diplomatie / 100;\
+      const m_norm = modernisation / 100;\
+      const a_norm = alerte / 100;\
+\
+      const w_tension = 0.30;\
+      const w_conflits = 0.30;\
+      const w_diplomatie = 0.25;\
+      const w_modernisation = 0.08;\
+      const w_alerte = 0.07;\
+\
+      const riskyDiplomatie = 1 - d_norm;\
+\
+      let score =\
+        (w_tension * t_norm) +\
+        (w_conflits * c_norm) +\
+        (w_diplomatie * riskyDiplomatie) +\
+        (w_modernisation * m_norm) +\
+        (w_alerte * a_norm);\
+\
+      let percentage = Math.round(score * 100);\
+      percentage = Math.max(0, Math.min(100, percentage));\
+\
+      const angle = (percentage / 100) * 360;\
+      gaugeProgress.style.transform = "rotate(" + angle + "deg)";\
+\
+      const previous = Number(\
+        percentageEl.dataset.value || percentage\
+      );\
+      const step = percentage > previous ? 1 : -1;\
+      const diff = Math.abs(percentage - previous);\
+\
+      if (diff > 0) \{\
+        let current = previous;\
+        const duration = 350;\
+        const frameTime = 16;\
+        const totalSteps = Math.max(1, Math.round(duration / frameTime));\
+        let i = 0;\
+        const interval = setInterval(() => \{\
+          current += step;\
+          percentageEl.textContent = current + "%";\
+          percentageEl.dataset.value = String(current);\
+          i++;\
+          if (i >= totalSteps || current === percentage) \{\
+            percentageEl.textContent = percentage + "%";\
+            percentageEl.dataset.value = String(percentage);\
+            clearInterval(interval);\
+          \}\
+        \}, frameTime);\
+      \} else \{\
+        percentageEl.textContent = percentage + "%";\
+        percentageEl.dataset.value = String(percentage);\
+      \}\
+\
+      let label, badgeText, colorDot;\
+      let description, comment;\
+\
+      if (percentage < 20) \{\
+        label = "Risque tr\'e8s faible";\
+        badgeText = "Risque tr\'e8s faible";\
+        colorDot = "#30d158";\
+        description =\
+          "Selon ce mod\'e8le simplifi\'e9, le niveau de risque global simul\'e9 est tr\'e8s faible. Les tensions restent contenues et la diplomatie semble largement capable d\'92absorber les crises.";\
+        comment =\
+          "Dans ce type de sc\'e9nario th\'e9orique, la probabilit\'e9 d\'92escalade nucl\'e9aire est consid\'e9r\'e9e comme tr\'e8s basse, m\'eame si elle n\'92est jamais totalement nulle.";\
+      \} else if (percentage < 40) \{\
+        label = "Risque faible \'e0 mod\'e9r\'e9";\
+        badgeText = "Risque faible \'e0 mod\'e9r\'e9";\
+        colorDot = "#2dd7a3";\
+        description =\
+          "Le mod\'e8le indique un risque faible \'e0 mod\'e9r\'e9. Des tensions existent, mais elles sont partiellement compens\'e9es par des m\'e9canismes de dialogue et de d\'e9sescalade.";\
+        comment =\
+          "Une vigilance demeure n\'e9cessaire, mais les garde-fous diplomatiques jouent encore un r\'f4le important dans la pr\'e9vention d\'92une escalade majeure.";\
+      \} else if (percentage < 60) \{\
+        label = "Risque mod\'e9r\'e9";\
+        badgeText = "Risque mod\'e9r\'e9";\
+        colorDot = "#f9a826";\
+        description =\
+          "Cet ensemble de param\'e8tres produit un risque simul\'e9 de niveau mod\'e9r\'e9. Le contexte est instable, avec plusieurs facteurs de tension, mais sans basculer dans une situation consid\'e9r\'e9e comme critique.";\
+        comment =\
+          "\'c0 ce stade, la capacit\'e9 des acteurs \'e0 g\'e9rer les crises sans escalade devient un \'e9l\'e9ment central dans l\'92\'e9volution future du risque.";\
+      \} else if (percentage < 80) \{\
+        label = "Risque \'e9lev\'e9";\
+        badgeText = "Risque \'e9lev\'e9";\
+        colorDot = "#ff6b3d";\
+        description =\
+          "Le mod\'e8le sugg\'e8re un niveau de risque \'e9lev\'e9. Les tensions, les conflits et la posture militaire font peser une menace th\'e9orique beaucoup plus forte sur la stabilit\'e9 globale.";\
+        comment =\
+          "Dans un tel sc\'e9nario hypoth\'e9tique, chaque crise peut devenir un point de bascule, d\'92o\'f9 l\'92importance cruciale d\'92initiatives de d\'e9sescalade et de coop\'e9ration.";\
+      \} else \{\
+        label = "Risque tr\'e8s \'e9lev\'e9";\
+        badgeText = "Risque tr\'e8s \'e9lev\'e9";\
+        colorDot = "#ff3d5a";\
+        description =\
+          "Ce param\'e9trage conduit \'e0 un risque simul\'e9 tr\'e8s \'e9lev\'e9. Le contexte est marqu\'e9 par des tensions extr\'eames, une modernisation offensive des arsenaux et un niveau d\'92alerte particuli\'e8rement inqui\'e9tant.";\
+        comment =\
+          "Un tel niveau refl\'e8te une situation fictive proche d\'92une confrontation majeure, o\'f9 la moindre erreur d\'92appr\'e9ciation pourrait avoir des cons\'e9quences dramatiques.";\
+      \}\
+\
+      riskLabelEl.textContent = label;\
+      riskBadgeText.textContent = badgeText;\
+      riskDot.style.backgroundColor = colorDot;\
+      riskDescEl.textContent = description;\
+      riskCommentEl.textContent = comment;\
+    \}\
+\
+    function resetValues() \{\
+      sliders.tension.value = defaultValues.tension;\
+      sliders.conflits.value = defaultValues.conflits;\
+      sliders.diplomatie.value = defaultValues.diplomatie;\
+      sliders.modernisation.value = defaultValues.modernisation;\
+      sliders.alerte.value = defaultValues.alerte;\
+      updateLabels();\
+      calculateRisk();\
+    \}\
+\
+    function randomScenario() \{\
+      sliders.tension.value = Math.round(40 + Math.random() * 40);\
+      sliders.conflits.value = Math.round(30 + Math.random() * 50);\
+      sliders.diplomatie.value = Math.round(20 + Math.random() * 60);\
+      sliders.modernisation.value = Math.round(20 + Math.random() * 70);\
+      sliders.alerte.value = Math.round(20 + Math.random() * 70);\
+      updateLabels();\
+      calculateRisk();\
+    \}\
+\
+    Object.values(sliders).forEach((slider) => \{\
+      slider.addEventListener("input", () => \{\
+        updateLabels();\
+        calculateRisk();\
+      \});\
+    \});\
+\
+    resetBtn.addEventListener("click", resetValues);\
+    randomBtn.addEventListener("click", randomScenario);\
+\
+    updateLabels();\
+    calculateRisk();\
+  </script>\
+</body>\
+</html>\
+}
